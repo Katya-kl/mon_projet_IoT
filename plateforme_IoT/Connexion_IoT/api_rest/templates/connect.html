@@ -1,0 +1,6 @@
+<h2>Se connecter avec un autre objet</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Connecter</button>
+</form>

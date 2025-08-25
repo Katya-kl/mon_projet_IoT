@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Utilisateurs</title>
+</head>
+<body>
+    <h2>Liste des utilisateurs</h2>
+    <ul>
+        {% for user in users %}
+            <li>{{ user.name }} — {{ user.ID }}</li>
+            {% empty %}
+            <li>Aucun utilisateur trouvé</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Ajouter un utilisateur</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">ajouter</button>
+    </form>
+
+    <br>
+    <a href="{% url 'acceuil' %}">Retour à l'accueil</a>
+
+    <h3>Chiffrer un fichier</h3>
+    <form method="POST" enctype="multipart/form-data" action="{% url 'encrypt_file' %}">
+    {% csrf_token %}
+    <label for="objet_a">Objet A:</label>
+    <select name="objet_a" id="objet_a">
+        {% for user in users %}
+            <option value="{{ user.name }}">{{ user.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="objet_b">Objet B:</label>
+    <select name="objet_b" id="objet_b">
+        {% for user in users %}
+            <option value="{{ user.name }}">{{ user.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="fichier">Fichier:</label>
+    <input type="file" name="fichier" id="fichier">
+
+    <button type="submit">Envoyer et Chiffrer</button>
+</form>
+
+<h3>Déchiffrer un fichier</h3>
+<form method="POST" enctype="multipart/form-data" action="{% url 'decrypt_file' %}">
+    {% csrf_token %}
+    
+    <label for="objet_a">Objet A (expéditeur) :</label>
+    <select name="objet_a" id="objet_a">
+        {% for user in users %}
+            <option value="{{ user.name }}">{{ user.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="objet_b">Objet B (destinataire) :</label>
+    <select name="objet_b" id="objet_b">
+        {% for user in users %}
+            <option value="{{ user.name }}">{{ user.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="fichier">Fichier chiffré :</label>
+    <input type="file" name="fichier" id="fichier">
+
+    <button type="submit">Déchiffrer</button>
+</form>
+
+
+
+
+
+
+
+</body>
+</html>

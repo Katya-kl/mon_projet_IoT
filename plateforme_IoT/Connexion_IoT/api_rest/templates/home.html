@@ -1,0 +1,12 @@
+<h2>Bienvenue, {{ user.username }}</h2>
+
+<button><a href="{% url 'nouvelle_connexion' %}">Se connecter avec un objet</a></button>
+
+<h3>Connexion sécurisée avec un objet</h3>
+
+<form method="post" action="{% url 'connect_with_object' %}">
+    {% csrf_token %}
+    <label for="objet_id">ID de l'objet distant :</label>
+    <input type="text" name="objet_id" id="objet_id" required>
+    <button type="submit">Se connecter avec</button>
+</form>

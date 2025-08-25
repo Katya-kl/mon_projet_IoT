@@ -1,0 +1,41 @@
+[
+    {
+        "num": 0,
+        "Info_block": {
+            "timestamp": 1754468709.5441582,
+            "ObjetA": "IoT_A",
+            "ObjetB": "IoT_F",
+            "pub_keyA": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhQqqkcZZLrUY60A9A0Yw2mwbuzbn\n2wleb9a8P0iEL1JcnqoMb5ojCyZ8+UQE/nLM6jDXRPPEUCbL1tN7Y267EA==\n-----END PUBLIC KEY-----",
+            "pub_keyB": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEjF/f7B7LiayWwg1+LnjfQsrK6Nm9\nkvIppmixz78nAvcjPhkJgNMAuREiQ3EOvkatnVh08kgDh52XD3yA2T5h4w==\n-----END PUBLIC KEY-----",
+            "prevBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "blockHash": "5ffd2b21f0721ab821c2ddb7687ddd8dbd968e1b5065361fe2db6986011d329f"
+        },
+        "Txs": true
+    },
+    {
+        "num": 1,
+        "Info_block": {
+            "timestamp": 1754468722.6857195,
+            "ObjetA": "IoT_P",
+            "ObjetB": "IoT_F",
+            "pub_keyA": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmggRcUsvPDxYO5dzO9FY4kf1JoHu\ngVZTcwolBsTk7PNOLZhxTnkRrOAui5XleEvA0sfajo8VGdAVuX18Z2GVLA==\n-----END PUBLIC KEY-----",
+            "pub_keyB": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6aQH5NpHIcbljqualUzi5xuqvScN\n6Yip7zraYR3eRJ/gFgTHfgnRlAXd8MrzkAixCt3q1RGtEQrsLbWefuW00w==\n-----END PUBLIC KEY-----",
+            "prevBlockHash": "5ffd2b21f0721ab821c2ddb7687ddd8dbd968e1b5065361fe2db6986011d329f",
+            "blockHash": "2aa49b2439a3ea56e1d0c54c8890c9a55cd2c3efc378deed3b9df1ffef75beab"
+        },
+        "Txs": true
+    },
+    {
+        "num": 2,
+        "Info_block": {
+            "timestamp": 1754468734.9292402,
+            "ObjetA": "IoT_P",
+            "ObjetB": "IoT_M",
+            "pub_keyA": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBcPMORZyloUsY9o2/CaFko4cTxCR\nLEzQIKY5FUSbkqVHZMYDUvl3uYHbw+yFY3bLjRKF4msHt+0BmY+xZLwYow==\n-----END PUBLIC KEY-----",
+            "pub_keyB": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAECJ9TnTqVyXpA049b2gjcs44dk00e\nqunser2fBncAZicy0/S0+U5hhUaXT7W4uHLruCzIX4ubpCxOv5FsmXivWQ==\n-----END PUBLIC KEY-----",
+            "prevBlockHash": "2aa49b2439a3ea56e1d0c54c8890c9a55cd2c3efc378deed3b9df1ffef75beab",
+            "blockHash": "30cc70365f89be4c73850bd564c3d85677c21899163a5833a630b75685d72ae0"
+        },
+        "Txs": true
+    }
+]
