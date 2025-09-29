@@ -1,5 +1,6 @@
 import json
 import os
+from outils.Blockchain.blockchain import Blockchain, save_blockchain_to_json
 
 def cnx_valide(a,b,Txs):
     if (Txs == True):
@@ -33,12 +34,36 @@ def parcourir_liste(liste_couples, objet_chrch, objet_trouv, visites=None):
     return False
     
 
+#def afficher_couples_relatifs(liste_couples, A_input, B_input):
+#    print(f"\n Couples en lien avec '{A_input}' ou '{B_input}' :")
+ #   for a, b, txs in liste_couples:
+  #      if a == A_input or b == A_input or a == B_input or b == B_input:
+            #statut = cnx_valide(a, b, txs)
+   #         print(f"({a}, {b}): {statut}")
+
 def afficher_couples_relatifs(liste_couples, A_input, B_input):
-    print(f"\n Couples en lien avec '{A_input}' ou '{B_input}' :")
-    for a, b, txs in liste_couples:
-        if a == A_input or b == A_input or a == B_input or b == B_input:
-            statut = cnx_valide(a, b, txs)
-            print(f"({a}, {b}): {statut}")
+    print(f"\n Couples liés (directs ou indirects) à '{A_input}' ou '{B_input}' :")
+
+    visites = set()
+    couples_affiches = set()
+
+    def explorer(objet):
+        if objet in visites:
+            return
+        visites.add(objet)
+        for a, b, txs in liste_couples:
+            if a == objet or b == objet:
+                statut = cnx_valide(a, b, txs)   
+                if (a, b) not in couples_affiches and (b, a) not in couples_affiches:
+                    print(f"({a}, {b}): {statut}")
+                    couples_affiches.add((a, b))
+                voisin = b if a == objet else a
+                explorer(voisin)
+
+    # On lance la recherche à partir de A_input et B_input
+    explorer(A_input)
+    explorer(B_input)
+
 
 def charger_blockchain_depuis_fichier(mon_fichier="blockchain.json"):
     base_dir = os.path.dirname(os.path.abspath(__file__))  # outils/
@@ -73,12 +98,35 @@ def test_connexion(objetA, objetB):
     Teste si la connexion est possible directement ou indirectement.
     Retourne True si connexion déjà validée, sinon False.
     """
+    blockchain = Blockchain()
     liste_couples = charger_blockchain_depuis_fichier()
     afficher_couples_relatifs(liste_couples, objetA, objetB)
 
     print(" -> Tester la légibilité à la connexion !!")
+    # Vérifie si le couple direct existe déjà
+    couple_direct_existe = any(
+        (a == objetA and b == objetB) or (a == objetB and b == objetA)
+        for a, b, txs in liste_couples
+    )
+
+    if not couple_direct_existe:
+        # Ajouter un nouveau bloc pour cette première connexion directe
+        blockchain.addBlock(
+            BlockHeight=len(blockchain.chain),
+            prevBlockHash=blockchain.chain[-1]['BlockHeader']['blockHash'],
+            objetA=objetA,
+            objetB=objetB
+        )
+        save_blockchain_to_json(blockchain)
+        #print(f"Bloc ajouté entre {objetA} et {objetB}")
+    else:
+        print(f"[INFO] Connexion directe déjà existante entre {objetA} et {objetB}")
+
+
+
+
     if parcourir_liste(liste_couples, objetA, objetB):
-        print(f"\n Connexion VALIDE entre {objetA} et {objetB}")
+        print(f"\n Connexion validée entre {objetA} et {objetB}")
         return True
     else:
         print(f"\n Aucune connexion trouvée entre {objetA} et {objetB}")

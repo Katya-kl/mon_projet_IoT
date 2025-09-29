@@ -1,0 +1,1 @@
+résultats des températures : 25, 26, 29, 30, 35, 41, 50 

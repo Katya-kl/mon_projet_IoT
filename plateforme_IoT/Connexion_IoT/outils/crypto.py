@@ -14,7 +14,7 @@ blockchain = load_blockchain_from_json_file()
 
 # Répertoires centralisés pour organiser les fichiers
 DOSSIERS = {
-    "cles": os.path.join(os.path.dirname(__file__), "docs_fichiers"),
+    "cles": os.path.join(os.path.dirname(__file__), "docs_fichiers","cles_objets"),
     "chiffres": os.path.join(os.path.dirname(__file__), "docs_fichiers", "fichiers_chiffres"),
     "signatures": os.path.join(os.path.dirname(__file__), "docs_fichiers", "signatures"),
     "dechiffres": os.path.join(os.path.dirname(__file__), "docs_fichiers", "fichiers_dechiffres"),
@@ -26,7 +26,6 @@ for chemin in DOSSIERS.values():
 
 def generate_keys(objet_name):
     dossier = DOSSIERS["cles"]
-    os.makedirs(dossier, exist_ok=True)
 
     priv_path = os.path.join(dossier, f"{objet_name}_privkey.pem")
     pub_path = os.path.join(dossier, f"{objet_name}_pubkey.pem")
